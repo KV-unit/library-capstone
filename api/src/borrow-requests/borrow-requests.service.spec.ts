@@ -173,4 +173,38 @@ describe('BorrowRequestsService', () => {
       expect(prisma.borrowRequest.findMany).toHaveBeenLastCalledWith(expect.objectContaining({ where: { status: 'PENDING' } }));
     });
   });
+
+  describe('findOverdue', () => {
+    const now = new Date('2026-06-20T15:00:00.000Z');
+
+    it('asks only for approved loans whose due day has passed, oldest first', async () => {
+      prisma.borrowRequest.findMany.mockResolvedValue([]);
+      await service.findOverdue(now);
+      expect(prisma.borrowRequest.findMany).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          where: { status: 'APPROVED', dueDate: { lt: new Date('2026-06-20T00:00:00.000Z') } },
+          orderBy: [{ dueDate: 'asc' }, { id: 'asc' }],
+        }),
+      );
+    });
+
+    it('works out how many days late each loan is, and the fine so far', async () => {
+      prisma.borrowRequest.findMany.mockResolvedValue([
+        row({ id: 1, status: 'APPROVED', dueDate: new Date('2026-06-10T10:00:00.000Z') }),
+        row({ id: 2, status: 'APPROVED', dueDate: new Date('2026-06-19T23:30:00.000Z') }),
+      ]);
+      const result = await service.findOverdue(now);
+      expect(result).toHaveLength(2);
+      expect(result[0]).toEqual({
+        id: 1,
+        dueDate: new Date('2026-06-10T10:00:00.000Z'),
+        daysLate: 10,
+        estimatedFine: 5,
+        user: { id: 5, email: 'p@example.com', name: 'Pat' },
+        book: { id: 7, title: 'Dune', author: 'Frank Herbert' },
+      });
+      expect(result[1].daysLate).toBe(1);
+      expect(result[1].estimatedFine).toBe(0.5);
+    });
+  });
 });

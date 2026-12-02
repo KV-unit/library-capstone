@@ -1,0 +1,20 @@
+# Render Blueprint: creates the API web service from the "api" folder of this repository.
+# Render > New + > Blueprint > pick this repository. The values marked "sync: false" are asked for once and kept secret.
+services:
+  - type: web
+    name: library-api
+    runtime: node
+    plan: free
+    rootDir: api
+    buildCommand: npm ci --include=dev && npx prisma generate && npm run build
+    startCommand: npx prisma migrate deploy && node dist/main
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true

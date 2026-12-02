@@ -22,3 +22,7 @@ api/package-lock.json
 # client (week 3)
 !client/.env
 client/package-lock.json
+
+client/.env
+client/.env.*
+!client/.env.example
