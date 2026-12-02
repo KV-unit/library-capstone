@@ -32,6 +32,13 @@ export class BorrowRequestsController {
     return this.borrowRequestsService.findAll(status);
   }
 
+  // Librarians: loans past their due date. Declared before the :id route so "overdue" is never read as an id.
+  @Roles(Role.LIBRARIAN)
+  @Get('overdue')
+  findOverdue() {
+    return this.borrowRequestsService.findOverdue();
+  }
+
   // Librarians: approve, reject or mark returned. A late return gets its fineAmount here.
   @Roles(Role.LIBRARIAN)
   @Patch(':id')

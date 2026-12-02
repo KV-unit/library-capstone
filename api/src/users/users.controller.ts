@@ -12,4 +12,11 @@ export class UsersController {
   getProfile(@Req() req: { user: { userId: number } }) {
     return this.usersService.findProfile(req.user.userId);
   }
+
+  // GET /users/me/summary: counts and fines for the logged-in patron's dashboard.
+  @UseGuards(JwtAuthGuard)
+  @Get('me/summary')
+  getSummary(@Req() req: { user: { userId: number } }) {
+    return this.usersService.summary(req.user.userId);
+  }
 }

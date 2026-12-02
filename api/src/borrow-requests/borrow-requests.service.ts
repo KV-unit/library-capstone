@@ -4,7 +4,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { TRANSACTION_TIMEOUTS } from '../prisma/transaction-options';
 import { CreateBorrowRequestDto } from './dto/create-borrow-request.dto';
 import { UpdateBorrowRequestDto } from './dto/update-borrow-request.dto';
-import { calculateFine } from './fine-calculator';
+import { calculateFine, daysLate } from './fine-calculator';
 
 // The library's rules. A book is lent for 14 days; each day late costs 0.50.
 export const LOAN_DAYS = 14;
@@ -114,6 +114,28 @@ export class BorrowRequestsService {
       orderBy: [{ requestedAt: 'desc' }, { id: 'desc' }],
     });
     return rows.map(toResponse);
+  }
+
+  // GET /borrow-requests/overdue (librarians): approved loans that are past their due date, worst first.
+  // "Overdue" matches calculateFine: a book is late once the whole calendar day of its due date has passed.
+  async findOverdue(now: Date = new Date()) {
+    const startOfToday = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+    const rows = await this.prisma.borrowRequest.findMany({
+      where: { status: BorrowStatus.APPROVED, dueDate: { lt: startOfToday } },
+      include: INCLUDE,
+      orderBy: [{ dueDate: 'asc' }, { id: 'asc' }],
+    });
+    return rows.map((row) => {
+      const dueDate = row.dueDate as Date;
+      return {
+        id: row.id,
+        dueDate,
+        daysLate: daysLate(dueDate, now),
+        estimatedFine: calculateFine(dueDate, now, FINE_PER_DAY),
+        user: row.user,
+        book: row.book,
+      };
+    });
   }
 
   // PATCH /borrow-requests/:id (librarians): approve, reject or mark returned.
