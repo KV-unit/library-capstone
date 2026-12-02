@@ -1352,3 +1352,7 @@ PORT=3000
 ```
 
 <!-- CODE-LISTING-END -->
+
+## Team
+
+This is a group project. See [docs/TEAM.md](docs/TEAM.md) for who does what and [CONTRIBUTING.md](CONTRIBUTING.md) for how to run the project and send changes.
