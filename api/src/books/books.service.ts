@@ -1,6 +1,7 @@
 import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
+import { roundAverage } from '../reviews/reviews.service';
 import { CreateBookDto } from './dto/create-book.dto';
 import { UpdateBookDto } from './dto/update-book.dto';
 
@@ -55,14 +56,25 @@ export class BooksService {
     return { data, meta: { total, page, limit, totalPages: Math.ceil(total / limit) } };
   }
 
+  // GET /books/:id: the book, plus its average rating (null until someone reviews it) and review count.
   async findOne(id: number) {
+    const book = await this.getOrFail(id);
+    const stats = await this.prisma.review.aggregate({
+      where: { bookId: id },
+      _avg: { rating: true },
+      _count: { _all: true },
+    });
+    return { ...book, averageRating: roundAverage(stats._avg.rating), reviewCount: stats._count._all };
+  }
+
+  private async getOrFail(id: number) {
     const book = await this.prisma.book.findUnique({ where: { id }, include: { genre: true } });
     if (!book) throw new NotFoundException(`Book ${id} not found`);
     return book;
   }
 
   async update(id: number, dto: UpdateBookDto) {
-    const book = await this.findOne(id);
+    const book = await this.getOrFail(id);
     if (dto.genreId !== undefined) await this.assertGenreExists(dto.genreId);
 
     const data: Prisma.BookUncheckedUpdateInput = { ...dto };
@@ -79,7 +91,7 @@ export class BooksService {
   }
 
   async remove(id: number) {
-    await this.findOne(id);
+    await this.getOrFail(id);
     try {
       return await this.prisma.book.delete({ where: { id } });
     } catch (error) {

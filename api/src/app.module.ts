@@ -8,6 +8,7 @@ import { BooksModule } from './books/books.module';
 import { BorrowRequestsModule } from './borrow-requests/borrow-requests.module';
 import { GenresModule } from './genres/genres.module';
 import { PrismaModule } from './prisma/prisma.module';
+import { ReviewsModule } from './reviews/reviews.module';
 import { UsersModule } from './users/users.module';
 
 @Module({
@@ -20,6 +21,7 @@ import { UsersModule } from './users/users.module';
     BooksModule,
     BookingsModule,
     BorrowRequestsModule,
+    ReviewsModule,
     UsersModule,
   ],
   controllers: [AppController],

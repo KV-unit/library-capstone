@@ -11,6 +11,7 @@ describe('BooksService', () => {
       create: jest.fn(),
     },
     genre: { findUnique: jest.fn() },
+    review: { aggregate: jest.fn() },
     $transaction: jest.fn((operations: Promise<unknown>[]) => Promise.all(operations)),
   };
   const service = new BooksService(prisma as unknown as PrismaService);
@@ -58,6 +59,26 @@ describe('BooksService', () => {
     it('throws NotFoundException for an unknown id', async () => {
       prisma.book.findUnique.mockResolvedValue(null);
       await expect(service.findOne(999)).rejects.toThrow(NotFoundException);
+      expect(prisma.review.aggregate).not.toHaveBeenCalled();
+    });
+
+    it('adds the average rating (one decimal) and the review count', async () => {
+      prisma.book.findUnique.mockResolvedValue({ id: 3, title: 'Dune' });
+      prisma.review.aggregate.mockResolvedValue({ _avg: { rating: 4.3333 }, _count: { _all: 3 } });
+      const book = await service.findOne(3);
+      expect(book).toEqual({ id: 3, title: 'Dune', averageRating: 4.3, reviewCount: 3 });
+      expect(prisma.review.aggregate).toHaveBeenCalledWith({
+        where: { bookId: 3 },
+        _avg: { rating: true },
+        _count: { _all: true },
+      });
+    });
+
+    it('gives a null average and a count of 0 for a book nobody has reviewed', async () => {
+      prisma.book.findUnique.mockResolvedValue({ id: 4 });
+      prisma.review.aggregate.mockResolvedValue({ _avg: { rating: null }, _count: { _all: 0 } });
+      const book = await service.findOne(4);
+      expect(book).toEqual({ id: 4, averageRating: null, reviewCount: 0 });
     });
   });
 
