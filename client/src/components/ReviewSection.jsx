@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react';
+import { useAuth } from '../context/AuthContext';
 import { apiRequest, friendlyMessage } from '../lib/api';
+import ReviewForm from './ReviewForm';
 import StarRating from './StarRating';
 
-// Shows the reviews of one book. It loads them from GET /books/:id/reviews.
+// Shows the reviews of one book, and the form to add one.
 export default function ReviewSection({ bookId }) {
+  const { user } = useAuth();
   const [data, setData] = useState(null);
   const [status, setStatus] = useState('loading'); // 'loading' | 'error' | 'success'
   const [errorMessage, setErrorMessage] = useState('');
+  const [reloadCount, setReloadCount] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -25,13 +29,16 @@ export default function ReviewSection({ bookId }) {
 
     // Cancel the request if the book changes before the answer arrives.
     return () => controller.abort();
-  }, [bookId]);
+  }, [bookId, reloadCount]);
+
+  // One review per book: hide the form if this user already has a review in the list.
+  const alreadyReviewed = Boolean(user && data && data.items.some((review) => review.user.id === user.id));
 
   return (
     <section className="reviews" aria-labelledby="reviews-title">
       <h2 id="reviews-title">Reviews</h2>
 
-      {status === 'loading' && <p role="status">Loading reviews...</p>}
+      {status === 'loading' && !data && <p role="status">Loading reviews...</p>}
 
       {status === 'error' && (
         <p className="form-error" role="alert">
@@ -39,7 +46,7 @@ export default function ReviewSection({ bookId }) {
         </p>
       )}
 
-      {status === 'success' && (
+      {data && (
         <>
           {data.total === 0 ? (
             <p className="reviews__empty">No reviews yet. Be the first to review this book.</p>
@@ -48,6 +55,12 @@ export default function ReviewSection({ bookId }) {
               <StarRating value={data.averageRating} /> {data.averageRating} out of 5 ({data.total}{' '}
               {data.total === 1 ? 'review' : 'reviews'})
             </p>
+          )}
+
+          {alreadyReviewed ? (
+            <p className="reviews__thanks">You have already reviewed this book. Thank you!</p>
+          ) : (
+            <ReviewForm bookId={bookId} onSubmitted={() => setReloadCount((n) => n + 1)} />
           )}
 
           <ul className="reviews__list">
