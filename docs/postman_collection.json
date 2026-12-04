@@ -31,7 +31,7 @@
             "description": "Creates a PATRON account. Any 'role' sent in the body is stripped by the ValidationPipe (whitelist: true). Run it once; running it again returns 409.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"newpatron@example.com\",\n  \"password\": \"Password123!\",\n  \"name\": \"New Patron\"\n}",
+              "raw": "{\n  \"email\": \"newman-{{$guid}}@example.com\",\n  \"password\": \"Password123!\",\n  \"name\": \"New Patron\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -346,46 +346,6 @@
                 }
               }
             },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          },
-          "response": [],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('status is 200', function () { pm.response.to.have.status(200); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Delete genre (librarian)",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/genres/{{genreId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "genres",
-                "{{genreId}}"
-              ]
-            },
-            "description": "Run this after 'Delete book'. A genre that still has books returns 409.",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -935,7 +895,7 @@
             "description": "Needs the patron token (run \"Login (patron)\" first). The user comes from the token. Run \"Cancel booking\" before running this again, or change the date.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"spaceId\": \"{{spaceId}}\",\n  \"date\": \"2030-06-15\",\n  \"startTime\": \"10:00\",\n  \"endTime\": \"11:00\"\n}",
+              "raw": "{\n  \"spaceId\": {{spaceId}},\n  \"date\": \"2030-06-15\",\n  \"startTime\": \"10:00\",\n  \"endTime\": \"11:00\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -989,7 +949,7 @@
             "description": "The slot is taken, so the API answers 409 Conflict.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"spaceId\": \"{{spaceId}}\",\n  \"date\": \"2030-06-15\",\n  \"startTime\": \"10:30\",\n  \"endTime\": \"11:30\"\n}",
+              "raw": "{\n  \"spaceId\": {{spaceId}},\n  \"date\": \"2030-06-15\",\n  \"startTime\": \"10:30\",\n  \"endTime\": \"11:30\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1014,7 +974,11 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('status is 409', function () { pm.response.to.have.status(409); });"
+                  "console.log('Booking conflict response:', pm.response.text());",
+                  "console.log('HTTP status:', pm.response.code);",
+                  "pm.test('status is 409', function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});"
                 ]
               }
             }
@@ -1042,7 +1006,7 @@
             "description": "No Authorization header.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"spaceId\": \"{{spaceId}}\",\n  \"date\": \"2030-06-16\",\n  \"startTime\": \"10:00\",\n  \"endTime\": \"11:00\"\n}",
+              "raw": "{\n  \"spaceId\": {{spaceId}},\n  \"date\": \"2030-06-16\",\n  \"startTime\": \"10:00\",\n  \"endTime\": \"11:00\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1216,7 +1180,7 @@
             "description": "A patron asks to borrow the books on their reading list. One PENDING request is created for each id. Asking again for the same book while a request is open gives 409.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"bookIds\": [\n    \"{{borrowBookId}}\"\n  ]\n}",
+              "raw": "{\n  \"bookIds\": [\n    {{borrowBookId}}\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1611,6 +1575,51 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('status is 403', function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cleanup",
+      "item": [
+        {
+          "name": "Delete genre (librarian)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/genres/{{genreId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "genres",
+                "{{genreId}}"
+              ]
+            },
+            "description": "Run this after 'Delete book'. A genre that still has books returns 409.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
