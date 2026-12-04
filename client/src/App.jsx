@@ -5,6 +5,7 @@ import { AuthProvider } from './context/AuthContext';
 import { ReadingListProvider } from './context/ReadingListContext';
 import AdminBookingsPage from './pages/AdminBookingsPage';
 import AdminBorrowRequestsPage from './pages/AdminBorrowRequestsPage';
+import AdminDashboardPage from './pages/AdminDashboardPage';
 import BookDetail from './pages/BookDetail';
 import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
@@ -52,6 +53,14 @@ export default function App() {
               element={
                 <ProtectedRoute>
                   <MyRequestsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute role="LIBRARIAN">
+                  <AdminDashboardPage />
                 </ProtectedRoute>
               }
             />
