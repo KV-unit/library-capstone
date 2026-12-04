@@ -6,6 +6,7 @@ import { ReadingListProvider } from './context/ReadingListContext';
 import AdminBookingsPage from './pages/AdminBookingsPage';
 import AdminBorrowRequestsPage from './pages/AdminBorrowRequestsPage';
 import BookDetail from './pages/BookDetail';
+import DashboardPage from './pages/DashboardPage';
 import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
 import MyRequestsPage from './pages/MyRequestsPage';
@@ -44,6 +45,14 @@ export default function App() {
               element={
                 <ProtectedRoute>
                   <SpaceBookingPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard"
+              element={
+                <ProtectedRoute>
+                  <DashboardPage />
                 </ProtectedRoute>
               }
             />
