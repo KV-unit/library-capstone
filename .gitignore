@@ -26,3 +26,8 @@ client/package-lock.json
 client/.env
 client/.env.*
 !client/.env.example
+
+# Test coverage reports
+coverage/
+api/coverage/
+client/coverage/
