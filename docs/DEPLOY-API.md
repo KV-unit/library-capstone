@@ -29,15 +29,27 @@ If the password contains symbols such as `@` or `#`, replace each with its perce
 3. `JWT_SECRET` is generated for you. Do not share it.
 4. Wait for the first deploy (3 to 5 minutes). When it says **Live**, open `https://library-api.onrender.com/health` (your own address is shown at the top of the service page). You should see `{"status":"ok",...}`.
 
-## 4. Load the sample data once
+## 4. Sample data and production accounts
 
-From your own computer, in the `api` folder, point `.env` at the same database and run:
+The Prisma seed creates sample genres, books, spaces and demo accounts, including:
 
-```
+- Email: `librarian@example.com`
+- Password: `Password123!`
+
+**Do not run `npx prisma db seed` against the production database.** The demo librarian credentials are publicly documented and would allow unauthorized access to librarian functions.
+
+For local development or a disposable staging database, you may run the seed from the `api` folder:
+
+\`\`\`bash
 npx prisma db seed
-```
+\`\`\`
 
-This creates the sample genres, books, spaces and the demo logins (`librarian@example.com`, `amani@example.com`, password `Password123!`). Change those demo passwords if the site will stay public after grading.
+For production:
+
+- Do not use the sample accounts or sample passwords.
+- Create the production librarian account through a secure, administrator-controlled process.
+- Use a unique, strong password and keep credentials private.
+- Do not expose production database credentials or authentication secrets.
 
 ## 5. Check it, then tell Pravien the address
 
