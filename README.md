@@ -126,7 +126,7 @@ cp .env.example .env        # on Windows PowerShell: Copy-Item .env.example .env
 # edit .env: set DATABASE_URL to your own database and JWT_SECRET to a long random string
 
 npx prisma migrate dev      # apply the migrations and create the tables
-npx prisma db seed          # 5 genres, 20 books, 4 users, 4 reviews
+npx prisma db seed          # 8 genres, 30 books, 6 users, 4 reviews, 5 spaces
 npm run start:dev           # start the API on http://localhost:3000
 ```
 
@@ -135,8 +135,18 @@ placeholders and no real credentials.
 
 To look at the data, run `npx prisma studio` from the `api` folder. Run the unit tests with `npm test`.
 
-The seed creates two logins you can use straight away (password `Password123!`):
-`librarian@example.com` (role LIBRARIAN) and `amani@example.com` (role PATRON).
+## Demo accounts
+
+The seed creates six demo accounts. All use the password `Password123!`.
+
+| Email | Role |
+|---|---|
+| `librarian@example.com` | LIBRARIAN |
+| `amani@example.com` | PATRON |
+| `baraka@example.com` | PATRON |
+| `chebet@example.com` | PATRON |
+| `david@example.com` | PATRON |
+| `wambui@example.com` | PATRON |
 
 ## API
 
