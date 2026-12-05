@@ -18,7 +18,7 @@ const EMPTY_FORM = {
 
 // Checks the form before anything is sent. Returns an object like { title: 'Enter a title.' }.
 // The server checks everything again, so this is only to give a fast answer.
-function checkForm(form) {
+function checkForm(form, borrowed) {
   const errors = {};
   if (!form.title.trim()) errors.title = 'Enter a title.';
   if (!form.author.trim()) errors.author = 'Enter an author.';
@@ -27,6 +27,9 @@ function checkForm(form) {
   const copies = Number(form.totalCopies);
   if (!Number.isInteger(copies) || copies < 1 || copies > 1000) {
     errors.totalCopies = 'Copies must be a whole number from 1 to 1000.';
+  } else if (copies < borrowed) {
+    // Copies that are out on loan right now cannot be removed from the total.
+    errors.totalCopies = `${borrowed} ${borrowed === 1 ? 'copy is' : 'copies are'} currently borrowed, so total copies cannot be below ${borrowed}.`;
   }
   if (!form.genreId) errors.genreId = 'Choose a genre.';
 
@@ -56,6 +59,10 @@ export default function AdminBooksPage() {
   const [confirmId, setConfirmId] = useState(null); // the book that is waiting for "Yes, delete"
   const [busyId, setBusyId] = useState(null);
   const [rowErrors, setRowErrors] = useState({});
+
+  // How many copies of the book being edited are out on loan right now. The total cannot go below this.
+  const editingBook = editingId && books.status === 'success' ? books.data.data.find((book) => book.id === editingId) : null;
+  const borrowed = editingBook ? editingBook.totalCopies - editingBook.availableCopies : 0;
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -92,7 +99,7 @@ export default function AdminBooksPage() {
     setNotice('');
     setFormError('');
 
-    const found = checkForm(form);
+    const found = checkForm(form, borrowed);
     setErrors(found);
     if (Object.keys(found).length > 0) return;
 
@@ -104,8 +111,13 @@ export default function AdminBooksPage() {
       totalCopies: Number(form.totalCopies),
       genreId: Number(form.genreId),
     };
+    // When editing, an empty optional field is sent as null so the saved value is removed.
+    // (Leaving it out of the request would keep the old value.)
+    const isEditing = Boolean(editingId);
     if (form.publishedYear !== '') body.publishedYear = Number(form.publishedYear);
+    else if (isEditing) body.publishedYear = null;
     if (form.description.trim()) body.description = form.description.trim();
+    else if (isEditing) body.description = null;
 
     setSaving(true);
     try {
@@ -192,13 +204,16 @@ export default function AdminBooksPage() {
               id="book-copies"
               name="totalCopies"
               type="number"
-              min="1"
+              min={Math.max(1, borrowed)}
               max="1000"
               value={form.totalCopies}
               onChange={handleChange}
               aria-invalid={Boolean(errors.totalCopies)}
             />
             {errors.totalCopies && <p className="field-error">{errors.totalCopies}</p>}
+            {borrowed > 0 && !errors.totalCopies && (
+              <p className="field__hint">Currently borrowed: {borrowed}. The total cannot be lower than this.</p>
+            )}
           </div>
 
           <div className="form-field">

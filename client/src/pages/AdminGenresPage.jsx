@@ -59,7 +59,9 @@ export default function AdminGenresPage() {
     if (Object.keys(found).length > 0) return;
 
     const body = { name: form.name.trim() };
+    // When editing, an empty description is sent as null so the saved one is removed.
     if (form.description.trim()) body.description = form.description.trim();
+    else if (editingId) body.description = null;
 
     setSaving(true);
     try {

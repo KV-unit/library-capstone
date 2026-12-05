@@ -23,8 +23,10 @@ const sampleBook = {
   title: 'Dune',
   author: 'Frank Herbert',
   isbn: '9780441013593',
-  totalCopies: 3,
-  availableCopies: 2,
+  description: 'A desert planet.',
+  publishedYear: 1965,
+  totalCopies: 5,
+  availableCopies: 1, // 4 copies are borrowed
   genreId: 1,
   genre: { id: 1, name: 'Fiction' },
 };
@@ -39,6 +41,7 @@ function renderPage() {
 
 describe('AdminBooksPage', () => {
   beforeEach(() => {
+    window.scrollTo = vi.fn(); // the page scrolls to the form when you press Edit
     reloadBooks.mockReset();
     apiRequest.mockReset();
     apiRequest.mockResolvedValue({});
@@ -100,6 +103,54 @@ describe('AdminBooksPage', () => {
     await user.click(screen.getByRole('button', { name: 'Add book' }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent('already exists');
+  });
+
+  it('sends null for a description or year that was cleared while editing', async () => {
+    const user = userEvent.setup();
+    renderPage();
+
+    await user.click(screen.getByRole('button', { name: 'Edit' }));
+    await user.clear(screen.getByLabelText('Description (optional)'));
+    await user.clear(screen.getByLabelText('Published year (optional)'));
+    await user.click(screen.getByRole('button', { name: 'Save changes' }));
+
+    expect(apiRequest).toHaveBeenCalledWith(
+      '/books/7',
+      expect.objectContaining({
+        method: 'PATCH',
+        body: expect.objectContaining({ description: null, publishedYear: null }),
+      }),
+    );
+  });
+
+  it('does not allow total copies below the copies that are borrowed', async () => {
+    const user = userEvent.setup();
+    renderPage();
+
+    await user.click(screen.getByRole('button', { name: 'Edit' }));
+    const copies = screen.getByLabelText('Total copies');
+    await user.clear(copies);
+    await user.type(copies, '3');
+    await user.click(screen.getByRole('button', { name: 'Save changes' }));
+
+    expect(screen.getByText(/4 copies are currently borrowed/)).toBeInTheDocument();
+    expect(apiRequest).not.toHaveBeenCalled();
+  });
+
+  it('allows total copies down to exactly the borrowed copies', async () => {
+    const user = userEvent.setup();
+    renderPage();
+
+    await user.click(screen.getByRole('button', { name: 'Edit' }));
+    const copies = screen.getByLabelText('Total copies');
+    await user.clear(copies);
+    await user.type(copies, '4');
+    await user.click(screen.getByRole('button', { name: 'Save changes' }));
+
+    expect(apiRequest).toHaveBeenCalledWith(
+      '/books/7',
+      expect.objectContaining({ method: 'PATCH', body: expect.objectContaining({ totalCopies: 4 }) }),
+    );
   });
 
   it('asks before deleting a book', async () => {
