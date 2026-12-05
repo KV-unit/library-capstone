@@ -761,3 +761,38 @@ a:focus-visible {
 .reviews__thanks {
   color: var(--good);
 }
+
+/* ---------- week 6: polish pass ---------- */
+
+/* Keyboard focus: buttons and text areas get the same clear ring as inputs and links. */
+button:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Long emails and words wrap instead of pushing the page sideways on a phone. */
+.navbar__user,
+.table td,
+.review p,
+.detail__description {
+  overflow-wrap: anywhere;
+}
+
+/* The admin tabs wrap onto a second line on a narrow screen. */
+.admin-tabs {
+  flex-wrap: wrap;
+}
+
+/* On a phone the two time fields stack instead of sharing one narrow row. */
+@media (max-width: 519px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar-inline select,
+  .toolbar-inline input[type='date'] {
+    flex: 1 1 100%;
+  }
+}
