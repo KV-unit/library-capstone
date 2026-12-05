@@ -57,3 +57,38 @@ Swagger provides an interactive view of the API endpoints.
 - If the application cannot reach the API, confirm that the API server is running.
 - If database operations fail, check the API environment configuration and database connection.
 - Contact the project team if the issue persists.
+
+
+## 7. Application Screenshots
+
+The following screenshots illustrate the main application workflows.
+
+### Account Creation
+
+Users can create an account before accessing patron functionality.
+
+![Account creation page](<screenshots/account creation page.png>)
+
+### Reading List
+
+Patrons can maintain a reading list of books they want to revisit.
+
+![Reading list](<screenshots/reading list.png>)
+
+### Study-Space Booking
+
+Patrons can select a study space and submit a reservation.
+
+![Space booking](<screenshots/space booking.png>)
+
+### Librarian Dashboard
+
+The librarian dashboard provides access to administrative functionality.
+
+![Librarian dashboard](<screenshots/librarian dashboard.png>)
+
+### Borrow Request Administration
+
+Librarians can review and process borrowing requests.
+
+![Admin approval dashboard](<screenshots/Admin approval dashboard.png>)

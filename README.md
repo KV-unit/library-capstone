@@ -2,6 +2,16 @@
 
 A full-stack **Library Management System** built with **NestJS, React, Prisma, and PostgreSQL**. The application provides a centralized digital platform for managing library resources, user accounts, book borrowing, returns, overdue fines, and study-space reservations.
 
+## Live Deployment
+
+- **Client:** https://library-client-sigma.vercel.app
+- **API:** https://library-api-bey4.onrender.com
+- **API health check:** https://library-api-bey4.onrender.com/health
+- **API documentation:** https://library-api-bey4.onrender.com/docs
+
+The client deployment responds successfully. The API health endpoint
+should be checked before relying on the live service.
+
 The system implements role-based access control with two primary user roles:
 
 - **Patron:** Browse the book catalogue, submit borrowing requests, track borrowing activity, review books, and reserve library spaces.
@@ -73,6 +83,21 @@ The application follows a **client-server architecture**, separating the fronten
 
 The frontend communicates with the backend through HTTP requests. Restricted operations require a valid JWT access token and the appropriate user permissions.
 
+### System Architecture Diagram
+
+```mermaid
+flowchart TD
+    A[Patron] --> C[React Frontend]
+    B[Librarian] --> C
+    C -->|HTTP requests and JWT| D[NestJS REST API]
+    D --> E[Authentication and Authorization]
+    D --> F[Application Services]
+    E --> F
+    F --> G[Prisma ORM]
+    G --> H[(PostgreSQL Database)]
+```
+
+
 ## Database Design
 
 The system uses a relational database structure to maintain data consistency and enforce relationships between library resources.
@@ -92,6 +117,23 @@ The main database models include:
 Database relationships, constraints, and data integrity rules are defined using Prisma.
 
 For the complete database definition, see `api/prisma/schema.prisma`.
+
+### Entity-Relationship Diagram
+
+The diagram represents the seven database models and their relationships.
+
+```mermaid
+erDiagram
+    User ||--o{ Review : writes
+    Book ||--o{ Review : receives
+    Genre ||--o{ Book : categorises
+    User ||--o{ Booking : makes
+    Space ||--o{ Booking : has
+    User ||--o{ BorrowRequest : submits
+    Book ||--o{ BorrowRequest : requested_in
+```
+
+
 
 ## Project Structure
 
@@ -177,6 +219,26 @@ cp .env.example .env
 
 Configure the required variables in `api/.env`, including your PostgreSQL connection string and JWT secret.
 
+#### Environment Variables
+
+| Variable | Location | Required | Description |
+|---|---|---|---|
+| `DATABASE_URL` | `api/.env` | Yes | PostgreSQL connection string. Include `?schema=library`. |
+| `JWT_SECRET` | `api/.env` | Yes | Secret used to sign and verify JWT authentication tokens. |
+| `PORT` | `api/.env` | No | API listening port. Defaults to `3000`. |
+| `CORS_ORIGINS` | `api/.env` | No | Comma-separated list of permitted frontend origins. |
+| `VITE_API_URL` | `client/.env` | Yes | Base URL of the NestJS API. |
+
+Example local configuration:
+
+- API: `http://localhost:3000`
+- Client: `http://localhost:5173`
+- Client API variable: `VITE_API_URL=http://localhost:3000`
+
+For production, configure the API variables in Render and the client
+variable in Vercel. Never commit actual credentials or secrets.
+
+
 Never commit your actual `.env` file or expose database credentials and authentication secrets.
 
 ### 3. Set Up the Database
@@ -200,6 +262,11 @@ Seed the database with initial demonstration data:
 ```bash
 npm run db:seed
 ```
+**Important:** Database seeding is for local development or a disposable
+test database only. Do not run the seed against production. It creates
+demonstration accounts, including a librarian account with a publicly
+documented password.
+
 
 ### 4. Start the Backend
 
@@ -310,6 +377,9 @@ Additional project documentation is available in the `docs/` directory.
 | `USER-GUIDE.md` | Explains how patrons and librarians interact with the application. |
 | `DEMO-SCRIPT.md` | Provides a structured walkthrough for demonstrating the system. |
 | `DEMO-SLIDES.md` | Contains presentation material for the project demonstration. |
+| `DEMO-SLIDES.pptx` | Actual PowerPoint presentation for the project demonstration. |
+| `DEPLOYMENT.md` | Explains production deployment and environment configuration. |
+| `CONTRIBUTIONS.md` | Records team responsibilities and project contributions. |
 | `screenshots/` | Contains application screenshots supporting the project documentation. |
 
 ## Security and Data Integrity

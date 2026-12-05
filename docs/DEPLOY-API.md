@@ -67,7 +67,7 @@ Pravien puts the API address into Vercel as `VITE_API_URL` (no slash at the end)
 | The first request takes about a minute | Free Render services sleep after 15 minutes. Open `/health` a minute before a demo. |
 | Deploy log: `P1001 Can't reach database server` | Wrong connection string, or the direct (IPv6) string was used. Use the Session pooler string. |
 | Deploy log: `P1000 Authentication failed` | Wrong password, or special characters in it that were not percent-encoded. |
-| Deploy log: `P3009` or `P3018` about a failed migration | The database already has tables from an earlier attempt. In Supabase run `drop schema library cascade;` (this deletes the library data), then redeploy and run the seed again. |
+| Deploy log: `P3009` or `P3018` about a failed migration | Inspect the failed migration and database state before taking action. Do not drop the schema or delete production data as a routine fix. Resolve the migration safely, using a backup and a reviewed recovery plan where necessary. Never seed the production database. |
 | The website says "Network error" but `/health` works | `CORS_ORIGINS` does not contain the exact client address (check `https`, and no slash at the end). |
 | Login says "Too many requests" | The login limit is 5 a minute per visitor. Wait a minute. |
 | `/health` says the database is not reachable | The Supabase free project was paused after a week of no use. Open it in Supabase and press **Restore**. |
