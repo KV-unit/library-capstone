@@ -1,5 +1,7 @@
 # Library Management System
 
+[![CI](https://github.com/KV-unit/library-capstone/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/KV-unit/library-capstone/actions/workflows/ci.yml)
+
 A library's book catalog and a secure API for it, built with **NestJS**, **Prisma** and **PostgreSQL**.
 Patrons and librarians are users, books belong to genres, and patrons can review books.
 Anyone can browse the catalog. Only librarians can add, change or remove books and genres.
