@@ -31,6 +31,12 @@ export default function AdminDashboardPage() {
         <Link to="/admin/bookings" className="button button--ghost">
           Space bookings
         </Link>
+        <Link to="/admin/books" className="button button--ghost">
+          Books
+        </Link>
+        <Link to="/admin/genres" className="button button--ghost">
+          Genres
+        </Link>
       </div>
 
       {hasError && (
