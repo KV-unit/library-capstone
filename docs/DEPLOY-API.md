@@ -40,9 +40,9 @@ The Prisma seed creates sample genres, books, spaces and demo accounts, includin
 
 For local development or a disposable staging database, you may run the seed from the `api` folder:
 
-\`\`\`bash
+```bash
 npx prisma db seed
-\`\`\`
+```
 
 For production:
 
@@ -75,7 +75,7 @@ Pravien puts the API address into Vercel as `VITE_API_URL` (no slash at the end)
 
 ## 7. Railway instead of Render
 
-The same settings work: root directory `api`, the same build and start commands, the same four environment variables (`DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGINS`, `NODE_VERSION=20`).
+The same settings work: root directory `api`, the same build and start commands, the same four environment variables (`DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGINS`, `NODE_VERSION=24`).
 
 ## 8. Environment variables
 

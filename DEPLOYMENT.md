@@ -13,12 +13,8 @@ and Supabase PostgreSQL for the database.
 | API health | https://library-api-bey4.onrender.com/health |
 | Swagger documentation | https://library-api-bey4.onrender.com/docs |
 
-The client deployment has responded successfully. The API health
-endpoint was verified on 6 December 2026 and returned HTTP 200.
-
-The live Swagger endpoint currently returns HTTP 404, although
-Swagger is configured in the API source code. Verify the endpoint
-again after deploying the updated API.
+The `/docs` page is served by the API itself, so it appears after the latest API version is deployed.
+After every deploy, open `/health` and `/docs` to confirm both answer.
 
 ## 1. Database Configuration
 
@@ -30,6 +26,7 @@ Configure the API environment variables in Render:
 - `JWT_SECRET`: A strong, unique secret.
 - `CORS_ORIGINS`: The exact deployed client URL.
 - `PORT`: Supplied by the hosting platform where applicable.
+- `NODE_VERSION`: `24` (the same version CI uses).
 
 Never commit database credentials or authentication secrets.
 

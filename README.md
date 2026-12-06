@@ -10,12 +10,9 @@ A full-stack **Library Management System** built with **NestJS, React, Prisma, a
 - **API health check:** https://library-api-bey4.onrender.com/health
 - **API documentation:** https://library-api-bey4.onrender.com/docs
 
-The client deployment is available. The API health endpoint was
-verified successfully on 6 December 2026 and returned HTTP 200.
+The API documentation page (`/docs`) appears after the latest API version is deployed on Render.
 
-The live Swagger endpoint currently returns HTTP 404. The Swagger
-configuration is implemented in the API and will be verified again
-after the updated API is deployed.
+## User Roles
 
 - **Patron:** Browse the book catalogue, submit borrowing requests, track borrowing activity, review books, and reserve library spaces.
 - **Librarian:** Manage books and genres, process borrowing requests and returns, monitor reservations, and oversee library operations.
@@ -185,7 +182,7 @@ Follow the instructions below to run the application locally.
 
 Ensure you have the following installed:
 
-- [Node.js 20 or later](https://nodejs.org/)
+- [Node.js 24](https://nodejs.org/) (the version CI and Render use; 22 also works locally)
 - npm
 - [PostgreSQL](https://www.postgresql.org/)
 - [Git](https://git-scm.com/)
@@ -322,7 +319,7 @@ The database seed script creates six demonstration accounts. All accounts use th
 | `baraka@example.com` | PATRON |
 | `chebet@example.com` | PATRON |
 | `david@example.com` | PATRON |
-| `grace@example.com` | PATRON |
+| `wambui@example.com` | PATRON |
 
 These accounts allow users to explore the different permissions and functionality available to librarians and patrons.
 

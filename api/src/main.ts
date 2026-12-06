@@ -27,6 +27,7 @@ async function bootstrap() {
 
   app.enableShutdownHooks();
 
+  // Interactive API documentation at /docs. "Authorize" takes the JWT from POST /auth/login.
   const swaggerConfig = new DocumentBuilder()
     .setTitle('Library Management System API')
     .setDescription(
