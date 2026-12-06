@@ -1,0 +1,66 @@
+/* Styles for the librarian catalog pages (books and genres) */
+.admin-tabs {
+  flex-wrap: wrap;
+}
+
+.admin-form {
+  max-width: none;
+  margin: 0 0 1.5rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.admin-form h2 {
+  margin-bottom: 1rem;
+}
+
+.admin-form .form-field input[type='number'],
+.admin-form .form-field select,
+.admin-form .form-field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.8rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.admin-form .form-field input[type='number'][aria-invalid='true'],
+.admin-form .form-field textarea[aria-invalid='true'] {
+  border-color: var(--bad);
+}
+
+.admin-form__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.admin-form__row {
+  display: grid;
+  gap: 0 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 720px) {
+  .admin-form__row {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+.button--danger {
+  color: var(--bad);
+  background: transparent;
+  border: 1px solid var(--bad);
+}
+
+.confirm-delete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}

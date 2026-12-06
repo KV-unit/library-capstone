@@ -686,3 +686,113 @@ a:focus-visible {
   color: var(--accent);
   border-color: var(--accent);
 }
+/* Reviews on the book page */
+.reviews {
+  margin-top: 2rem;
+}
+
+.stars {
+  color: var(--accent);
+  letter-spacing: 2px;
+}
+
+.reviews__list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.review {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+}
+
+.review__top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+}
+
+.review__date {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+/* Review form */
+.review-form {
+  margin: 1rem 0;
+}
+
+.rating-input {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+}
+
+.rating-input legend {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.rating-input label {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+  cursor: pointer;
+}
+
+.form-field textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.reviews__thanks {
+  color: var(--good);
+}
+
+/* ---------- week 6: polish pass ---------- */
+
+/* Keyboard focus: buttons and text areas get the same clear ring as inputs and links. */
+button:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Long emails and words wrap instead of pushing the page sideways on a phone. */
+.navbar__user,
+.table td,
+.review p,
+.detail__description {
+  overflow-wrap: anywhere;
+}
+
+/* The admin tabs wrap onto a second line on a narrow screen. */
+.admin-tabs {
+  flex-wrap: wrap;
+}
+
+/* On a phone the two time fields stack instead of sharing one narrow row. */
+@media (max-width: 519px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar-inline select,
+  .toolbar-inline input[type='date'] {
+    flex: 1 1 100%;
+  }
+}

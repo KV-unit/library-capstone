@@ -1,0 +1,41 @@
+/* Styles for the patron dashboard */
+.dash-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.dash-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+.dash-card__label {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.dash-card__value {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0.25rem 0;
+}
+
+.dash-card__hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Overdue items and fines turn red when there is something to pay attention to */
+.dash-card--warn .dash-card__value {
+  color: var(--bad);
+}
+
+.dash-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}

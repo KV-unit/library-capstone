@@ -17,12 +17,15 @@ Thumbs.db
 
 *.tsbuildinfo
 
-api/package-lock.json
 
 # client (week 3)
 !client/.env
-client/package-lock.json
 
 client/.env
 client/.env.*
 !client/.env.example
+
+# Test coverage reports
+coverage/
+api/coverage/
+client/coverage/

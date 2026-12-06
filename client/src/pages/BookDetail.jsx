@@ -1,3 +1,4 @@
+import ReviewSection from '../components/ReviewSection';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import ReadingListButton from '../components/ReadingListButton';
@@ -96,8 +97,10 @@ export default function BookDetail() {
 
             <ReadingListButton book={book} />
           </div>
-        </article>
+                </article>
       )}
+
+      {status === 'success' && book && <ReviewSection bookId={book.id} />}
     </section>
   );
 }

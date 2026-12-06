@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 
-// The two admin pages, with the current one highlighted.
+// The admin pages, with the current one highlighted.
 export default function AdminTabs({ current }) {
   return (
     <nav className="admin-tabs" aria-label="Admin">
@@ -9,6 +9,12 @@ export default function AdminTabs({ current }) {
       </Link>
       <Link to="/admin/bookings" aria-current={current === 'bookings' ? 'page' : undefined}>
         Space bookings
+      </Link>
+      <Link to="/admin/books" aria-current={current === 'books' ? 'page' : undefined}>
+        Books
+      </Link>
+      <Link to="/admin/genres" aria-current={current === 'genres' ? 'page' : undefined}>
+        Genres
       </Link>
     </nav>
   );

@@ -79,9 +79,15 @@ export class BooksService {
 
     const data: Prisma.BookUncheckedUpdateInput = { ...dto };
     if (dto.totalCopies !== undefined) {
-      // Keep the number of borrowed copies the same when the total changes.
+      // Copies that are out on loan right now. They cannot be removed from the total.
       const borrowed = book.totalCopies - book.availableCopies;
-      data.availableCopies = Math.max(0, dto.totalCopies - borrowed);
+      if (dto.totalCopies < borrowed) {
+        throw new ConflictException(
+          `${borrowed} ${borrowed === 1 ? 'copy is' : 'copies are'} currently borrowed, so total copies cannot be below ${borrowed}`,
+        );
+      }
+      // Keep the number of borrowed copies the same when the total changes.
+      data.availableCopies = dto.totalCopies - borrowed;
     }
     try {
       return await this.prisma.book.update({ where: { id }, data, include: { genre: true } });

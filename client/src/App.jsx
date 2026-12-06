@@ -4,8 +4,12 @@ import ProtectedRoute from './components/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
 import { ReadingListProvider } from './context/ReadingListContext';
 import AdminBookingsPage from './pages/AdminBookingsPage';
+import AdminBooksPage from './pages/AdminBooksPage';
 import AdminBorrowRequestsPage from './pages/AdminBorrowRequestsPage';
+import AdminDashboardPage from './pages/AdminDashboardPage';
+import AdminGenresPage from './pages/AdminGenresPage';
 import BookDetail from './pages/BookDetail';
+import DashboardPage from './pages/DashboardPage';
 import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
 import MyRequestsPage from './pages/MyRequestsPage';
@@ -48,10 +52,26 @@ export default function App() {
               }
             />
             <Route
+              path="/dashboard"
+              element={
+                <ProtectedRoute>
+                  <DashboardPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
               path="/my-requests"
               element={
                 <ProtectedRoute>
                   <MyRequestsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute role="LIBRARIAN">
+                  <AdminDashboardPage />
                 </ProtectedRoute>
               }
             />
@@ -68,6 +88,22 @@ export default function App() {
               element={
                 <ProtectedRoute role="LIBRARIAN">
                   <AdminBookingsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/books"
+              element={
+                <ProtectedRoute role="LIBRARIAN">
+                  <AdminBooksPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/genres"
+              element={
+                <ProtectedRoute role="LIBRARIAN">
+                  <AdminGenresPage />
                 </ProtectedRoute>
               }
             />
