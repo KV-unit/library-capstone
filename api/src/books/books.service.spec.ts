@@ -115,57 +115,52 @@ describe('BooksService', () => {
     });
   });
 
-  
-describe('create', () => {
-  const dto = {
-    title: 'Dune',
-    author: 'Frank Herbert',
-    isbn: '9780441172719',
-    totalCopies: 4,
-    genreId: 2,
-  };
+  describe('create', () => {
+    const dto = {
+      title: 'Dune',
+      author: 'Frank Herbert',
+      isbn: '9780441172719',
+      totalCopies: 4,
+      genreId: 2,
+    };
 
-  it('rejects a genreId that does not exist', async () => {
-    prisma.genre.findUnique.mockResolvedValue(null);
+    it('rejects a genreId that does not exist', async () => {
+      prisma.genre.findUnique.mockResolvedValue(null);
 
-    await expect(service.create(dto)).rejects.toThrow(NotFoundException);
+      await expect(service.create(dto)).rejects.toThrow(NotFoundException);
 
-    expect(prisma.book.create).not.toHaveBeenCalled();
-  });
+      expect(prisma.book.create).not.toHaveBeenCalled();
+    });
 
-  it('starts with every copy available', async () => {
-    prisma.genre.findUnique.mockResolvedValue({ id: 2 });
-    prisma.book.create.mockResolvedValue({ id: 1 });
+    it('starts with every copy available', async () => {
+      prisma.genre.findUnique.mockResolvedValue({ id: 2 });
+      prisma.book.create.mockResolvedValue({ id: 1 });
 
-    await service.create(dto);
+      await service.create(dto);
 
-    expect(prisma.book.create).toHaveBeenCalledWith(
-      expect.objectContaining({
-        data: expect.objectContaining({
-          totalCopies: 4,
-          availableCopies: 4,
+      expect(prisma.book.create).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({
+            totalCopies: 4,
+            availableCopies: 4,
+          }),
         }),
-      }),
-    );
-  });
+      );
+    });
 
-  it('converts duplicate book errors into ConflictException', async () => {
-    prisma.genre.findUnique.mockResolvedValue({ id: 2 });
+    it('converts duplicate book errors into ConflictException', async () => {
+      prisma.genre.findUnique.mockResolvedValue({ id: 2 });
 
-    prisma.book.create.mockRejectedValue(
-      new Prisma.PrismaClientKnownRequestError(
-        'Unique constraint failed',
-        {
+      prisma.book.create.mockRejectedValue(
+        new Prisma.PrismaClientKnownRequestError('Unique constraint failed', {
           code: 'P2002',
           clientVersion: 'test',
-        },
-      ),
-    );
+        }),
+      );
 
-    await expect(service.create(dto)).rejects.toThrow(ConflictException);
+      await expect(service.create(dto)).rejects.toThrow(ConflictException);
+    });
   });
-});
-
 
   describe('update', () => {
     const existingBook = {
@@ -213,7 +208,9 @@ describe('create', () => {
       // existingBook: 5 copies in total, 3 on the shelf, so 2 are borrowed.
       prisma.book.findUnique.mockResolvedValue(existingBook);
 
-      await expect(service.update(1, { totalCopies: 1 })).rejects.toThrow(ConflictException);
+      await expect(service.update(1, { totalCopies: 1 })).rejects.toThrow(
+        ConflictException,
+      );
 
       expect(prisma.book.update).not.toHaveBeenCalled();
     });
@@ -248,58 +245,57 @@ describe('create', () => {
       prisma.book.findUnique.mockResolvedValue(existingBook);
       prisma.genre.findUnique.mockResolvedValue(null);
 
-      await expect(
-        service.update(1, { genreId: 999 }),
-      ).rejects.toThrow(NotFoundException);
+      await expect(service.update(1, { genreId: 999 })).rejects.toThrow(
+        NotFoundException,
+      );
 
       expect(prisma.book.update).not.toHaveBeenCalled();
     });
   });
 
-  
-describe('remove', () => {
-  it('deletes an existing book', async () => {
-    prisma.book.findUnique.mockResolvedValue({ id: 1 } as any);
-    prisma.book.delete.mockResolvedValue({ id: 1 } as any);
+  describe('remove', () => {
+    it('deletes an existing book', async () => {
+      prisma.book.findUnique.mockResolvedValue({ id: 1 } as any);
+      prisma.book.delete.mockResolvedValue({ id: 1 } as any);
 
-    await expect(service.remove(1)).resolves.toEqual({ id: 1 });
+      await expect(service.remove(1)).resolves.toEqual({ id: 1 });
 
-    expect(prisma.book.delete).toHaveBeenCalledWith({
-      where: { id: 1 },
+      expect(prisma.book.delete).toHaveBeenCalledWith({
+        where: { id: 1 },
+      });
+    });
+
+    it('throws NotFoundException when the book does not exist', async () => {
+      prisma.book.findUnique.mockResolvedValue(null);
+
+      await expect(service.remove(999)).rejects.toThrow(NotFoundException);
+
+      expect(prisma.book.delete).not.toHaveBeenCalled();
+    });
+
+    it('throws ConflictException when a book has existing borrow requests', async () => {
+      prisma.book.findUnique.mockResolvedValue({ id: 1 });
+
+      prisma.book.delete.mockRejectedValue(
+        new Prisma.PrismaClientKnownRequestError(
+          'Foreign key constraint failed',
+          {
+            code: 'P2003',
+            clientVersion: 'test',
+          },
+        ),
+      );
+
+      await expect(service.remove(1)).rejects.toThrow(ConflictException);
+    });
+
+    it('rethrows unexpected database errors', async () => {
+      prisma.book.findUnique.mockResolvedValue({ id: 1 });
+
+      const error = new Error('Database unavailable');
+      prisma.book.delete.mockRejectedValue(error);
+
+      await expect(service.remove(1)).rejects.toThrow(error);
     });
   });
-
-  it('throws NotFoundException when the book does not exist', async () => {
-    prisma.book.findUnique.mockResolvedValue(null);
-
-    await expect(service.remove(999)).rejects.toThrow(NotFoundException);
-
-    expect(prisma.book.delete).not.toHaveBeenCalled();
-  });
-
-  it('throws ConflictException when a book has existing borrow requests', async () => {
-    prisma.book.findUnique.mockResolvedValue({ id: 1 });
-
-    prisma.book.delete.mockRejectedValue(
-      new Prisma.PrismaClientKnownRequestError(
-        'Foreign key constraint failed',
-        {
-          code: 'P2003',
-          clientVersion: 'test',
-        },
-      ),
-    );
-
-    await expect(service.remove(1)).rejects.toThrow(ConflictException);
-  });
-
-  it('rethrows unexpected database errors', async () => {
-    prisma.book.findUnique.mockResolvedValue({ id: 1 });
-
-    const error = new Error('Database unavailable');
-    prisma.book.delete.mockRejectedValue(error);
-
-    await expect(service.remove(1)).rejects.toThrow(error);
-  });
-});
 });
