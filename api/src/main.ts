@@ -1,5 +1,6 @@
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import helmet from 'helmet';
 import { AppModule } from './app.module';
 import { AllExceptionsFilter } from './common/all-exceptions.filter';
@@ -28,6 +29,18 @@ async function bootstrap() {
 
   // Lets the database connection close cleanly when the host stops or redeploys the API.
   app.enableShutdownHooks();
+
+  // Interactive API documentation at /docs. "Authorize" takes the JWT from POST /auth/login.
+  const swaggerConfig = new DocumentBuilder()
+    .setTitle('Library Management System API')
+    .setDescription(
+      'Patrons browse books, review them, request loans and book spaces. ' +
+        'Librarians manage the catalog, loans and bookings.',
+    )
+    .setVersion('1.0')
+    .addBearerAuth()
+    .build();
+  SwaggerModule.setup('docs', app, SwaggerModule.createDocument(app, swaggerConfig));
 
   await app.listen(process.env.PORT ?? 3000, '0.0.0.0');
 }

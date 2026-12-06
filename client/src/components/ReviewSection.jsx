@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { apiRequest, friendlyMessage } from '../lib/api';
 import ReviewForm from './ReviewForm';
+import ReviewItem from './ReviewItem';
 import StarRating from './StarRating';
 
 // Shows the reviews of one book, and the form to add one.
@@ -65,14 +66,7 @@ export default function ReviewSection({ bookId }) {
 
           <ul className="reviews__list">
             {data.items.map((review) => (
-              <li key={review.id} className="review">
-                <div className="review__top">
-                  <strong>{review.user.name || 'A reader'}</strong>
-                  <StarRating value={review.rating} />
-                  <span className="review__date">{new Date(review.createdAt).toLocaleDateString()}</span>
-                </div>
-                {review.comment && <p>{review.comment}</p>}
-              </li>
+              <ReviewItem key={review.id} review={review} onChanged={() => setReloadCount((n) => n + 1)} />
             ))}
           </ul>
         </>

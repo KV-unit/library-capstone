@@ -796,3 +796,6 @@ summary:focus-visible {
     flex: 1 1 100%;
   }
 }
+.review__actions {
+  margin: 0.5rem 0 0;
+}

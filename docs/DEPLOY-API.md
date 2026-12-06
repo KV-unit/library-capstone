@@ -29,15 +29,27 @@ If the password contains symbols such as `@` or `#`, replace each with its perce
 3. `JWT_SECRET` is generated for you. Do not share it.
 4. Wait for the first deploy (3 to 5 minutes). When it says **Live**, open `https://library-api.onrender.com/health` (your own address is shown at the top of the service page). You should see `{"status":"ok",...}`.
 
-## 4. Load the sample data once
+## 4. Sample data and production accounts
 
-From your own computer, in the `api` folder, point `.env` at the same database and run:
+The Prisma seed creates sample genres, books, spaces and demo accounts, including:
 
-```
+- Email: `librarian@example.com`
+- Password: `Password123!`
+
+**Do not run `npx prisma db seed` against the production database.** The demo librarian credentials are publicly documented and would allow unauthorized access to librarian functions.
+
+For local development or a disposable staging database, you may run the seed from the `api` folder:
+
+```bash
 npx prisma db seed
 ```
 
-This creates the sample genres, books, spaces and the demo logins (`librarian@example.com`, `amani@example.com`, password `Password123!`). Change those demo passwords if the site will stay public after grading.
+For production:
+
+- Do not use the sample accounts or sample passwords.
+- Create the production librarian account through a secure, administrator-controlled process.
+- Use a unique, strong password and keep credentials private.
+- Do not expose production database credentials or authentication secrets.
 
 ## 5. Check it, then tell Pravien the address
 
@@ -55,7 +67,7 @@ Pravien puts the API address into Vercel as `VITE_API_URL` (no slash at the end)
 | The first request takes about a minute | Free Render services sleep after 15 minutes. Open `/health` a minute before a demo. |
 | Deploy log: `P1001 Can't reach database server` | Wrong connection string, or the direct (IPv6) string was used. Use the Session pooler string. |
 | Deploy log: `P1000 Authentication failed` | Wrong password, or special characters in it that were not percent-encoded. |
-| Deploy log: `P3009` or `P3018` about a failed migration | The database already has tables from an earlier attempt. In Supabase run `drop schema library cascade;` (this deletes the library data), then redeploy and run the seed again. |
+| Deploy log: `P3009` or `P3018` about a failed migration | Inspect the failed migration and database state before taking action. Do not drop the schema or delete production data as a routine fix. Resolve the migration safely, using a backup and a reviewed recovery plan where necessary. Never seed the production database. |
 | The website says "Network error" but `/health` works | `CORS_ORIGINS` does not contain the exact client address (check `https`, and no slash at the end). |
 | Login says "Too many requests" | The login limit is 5 a minute per visitor. Wait a minute. |
 | `/health` says the database is not reachable | The Supabase free project was paused after a week of no use. Open it in Supabase and press **Restore**. |
@@ -63,7 +75,7 @@ Pravien puts the API address into Vercel as `VITE_API_URL` (no slash at the end)
 
 ## 7. Railway instead of Render
 
-The same settings work: root directory `api`, the same build and start commands, the same four environment variables (`DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGINS`, `NODE_VERSION=20`).
+The same settings work: root directory `api`, the same build and start commands, the same four environment variables (`DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGINS`, `NODE_VERSION=24`).
 
 ## 8. Environment variables
 
