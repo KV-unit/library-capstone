@@ -30,9 +30,10 @@ Key contributions:
 **Evidence:** Backend implementation, API security, deployment and
 documentation commits in the project Git history.
 
+
 ## 2. Pravien Powel — Frontend Development
 
-**Primary area:** React frontend and user experience.
+**Primary area:** React frontend, user experience and client deployment.
 
 Key contributions:
 
@@ -41,11 +42,19 @@ Key contributions:
 - Integrated review submission and server-side error messages.
 - Developed the patron dashboard and summary information.
 - Implemented frontend navigation and user-facing workflows.
-- Contributed to the librarian and patron interface.
-- Improved the usability of the application through frontend development.
+- Developed the librarian dashboard, including summary cards,
+  overdue information and navigation to administrative workflows.
+- Implemented librarian-facing book and genre management,
+  including adding, editing and deleting catalogue records.
+- Improved accessibility, responsive layouts, keyboard focus
+  indicators, form usability and interface consistency.
+- Configured and deployed the React client to Vercel.
+- Implemented SPA routing configuration to support direct navigation
+  and page refreshes on deployed routes.
 
-**Evidence:** Frontend review and patron dashboard commits, including
-the work merged through pull requests #22 and #23.
+**Evidence:** Merged pull requests #22 (book reviews), #23 (patron
+dashboard), #24 (librarian dashboard), #28 (frontend polish),
+#29 (catalogue management) and #31 (client deployment).
 
 ## 3. Morris Njeru — Quality Assurance, Data and Documentation
 
