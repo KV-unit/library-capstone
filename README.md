@@ -10,7 +10,19 @@ A full-stack **Library Management System** built with **NestJS, React, Prisma, a
 - **API health check:** https://library-api-bey4.onrender.com/health
 - **API documentation:** https://library-api-bey4.onrender.com/docs
 
-The API documentation page (`/docs`) appears after the latest API version is deployed on Render.
+**Note: the first visit can be slow.** The API runs on the free Render plan, which puts it to sleep after about 15 minutes without visitors. The first request after a break can take up to a minute, so the catalog may look empty or show an error at first. Wait a minute and refresh, or open the API health check above and wait until it says `ok`.
+
+## Screenshots
+
+<p>
+  <img src="docs/screenshots/librarian%20dashboard.png" alt="Librarian dashboard" width="48%">
+  <img src="docs/screenshots/reading%20list.png" alt="Reading list" width="48%">
+</p>
+<p>
+  <img src="docs/screenshots/space%20booking.png" alt="Space booking" width="48%">
+  <img src="docs/screenshots/Admin%20approval%20dashboard.png" alt="Admin approval dashboard" width="48%">
+</p>
+
 
 ## User Roles
 
