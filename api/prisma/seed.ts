@@ -14,6 +14,9 @@ const genres = [
   { name: 'Technology', slug: 'technology', description: 'Software engineering and computer science' },
   { name: 'History', slug: 'history', description: 'Books about the past and how societies changed' },
   { name: 'Business & Productivity', slug: 'business-and-productivity', description: 'Work, habits, strategy and decision making' },
+  { name: 'African Literature', slug: 'african-literature', description: 'African writing, identity and society' },
+  { name: 'Psychology', slug: 'psychology', description: 'Human behaviour, thought and mental processes' },
+  { name: 'Education', slug: 'education', description: 'Teaching, learning and educational theory' },
 ];
 
 // Spaces that patrons can book (the booking form loads this list from GET /spaces).
@@ -48,6 +51,16 @@ const books = [
   { title: 'Deep Work', author: 'Cal Newport', isbn: '9781000000184', publishedYear: 2016, totalCopies: 2, genre: 'Business & Productivity', description: 'Rules for focused success in a distracted world.' },
   { title: 'The Lean Startup', author: 'Eric Ries', isbn: '9781000000191', publishedYear: 2011, totalCopies: 2, genre: 'Business & Productivity', description: 'How to build a business with continuous innovation.' },
   { title: 'Thinking, Fast and Slow', author: 'Daniel Kahneman', isbn: '9781000000207', publishedYear: 2011, totalCopies: 3, genre: 'Business & Productivity', description: 'Two systems that drive the way we think.' },
+  { title: 'A Grain of Wheat', author: "Ngũgĩ wa Thiong'o", isbn: '9781000000214', publishedYear: 1967, totalCopies: 2, genre: 'African Literature', description: 'A story of independence, betrayal and the struggle for freedom in Kenya.' },
+  { title: 'The River Between', author: "Ngũgĩ wa Thiong'o", isbn: '9781000000221', publishedYear: 1965, totalCopies: 2, genre: 'African Literature', description: 'A community faces cultural and religious divisions.' },
+  { title: 'Decolonising the Mind', author: "Ngũgĩ wa Thiong'o", isbn: '9781000000238', publishedYear: 1986, totalCopies: 2, genre: 'African Literature', description: 'An examination of language, culture and colonial influence.' },
+  { title: 'The Psychology of Money', author: 'Morgan Housel', isbn: '9781000000245', publishedYear: 2020, totalCopies: 3, genre: 'Psychology', description: 'Essays on behaviour and decision-making around money.' },
+  { title: "Man's Search for Meaning", author: 'Viktor E. Frankl', isbn: '9781000000252', publishedYear: 1946, totalCopies: 2, genre: 'Psychology', description: 'Reflections on meaning and purpose in human life.' },
+  { title: 'Thinking in Systems', author: 'Donella H. Meadows', isbn: '9781000000269', publishedYear: 2008, totalCopies: 2, genre: 'Technology', description: 'An introduction to systems thinking and complex problems.' },
+  { title: 'The 7 Habits of Highly Effective People', author: 'Stephen R. Covey', isbn: '9781000000276', publishedYear: 1989, totalCopies: 2, genre: 'Business & Productivity', description: 'Principles for personal and professional effectiveness.' },
+  { title: 'Pedagogy of the Oppressed', author: 'Paulo Freire', isbn: '9781000000283', publishedYear: 1968, totalCopies: 2, genre: 'Education', description: 'A critical approach to education and learning.' },
+  { title: 'Educated', author: 'Tara Westover', isbn: '9781000000290', publishedYear: 2018, totalCopies: 2, genre: 'Education', description: 'A memoir about education, family and self-discovery.' },
+  { title: 'The Silk Roads', author: 'Peter Frankopan', isbn: '9781000000306', publishedYear: 2015, totalCopies: 2, genre: 'History', description: 'A history of the networks that connected civilizations across Asia and Europe.' },
 ];
 
 // Sample users (example.com addresses are reserved for examples)
@@ -56,6 +69,8 @@ const users = [
   { email: 'amani@example.com', name: 'Amani Patron', role: Role.PATRON },
   { email: 'baraka@example.com', name: 'Baraka Patron', role: Role.PATRON },
   { email: 'chebet@example.com', name: 'Chebet Patron', role: Role.PATRON },
+  { email: 'david@example.com', name: 'David Patron', role: Role.PATRON },
+  { email: 'wambui@example.com', name: 'Wambui Patron', role: Role.PATRON },
 ];
 
 // A few sample reviews: [user email, book title, rating, comment]
@@ -121,7 +136,7 @@ async function main() {
     prisma.space.count(),
   ]);
   console.log(`Seeded: ${g} genres, ${b} books, ${u} users, ${r} reviews, ${sp} spaces`);
-  console.log(`Sample logins (password ${SAMPLE_PASSWORD}): librarian@example.com, amani@example.com`);
+ console.log(`Sample logins (password ${SAMPLE_PASSWORD}): librarian@example.com, amani@example.com, baraka@example.com, chebet@example.com, david@example.com, wambui@example.com`);
 }
 
 main()

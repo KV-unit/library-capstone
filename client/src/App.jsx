@@ -4,7 +4,10 @@ import ProtectedRoute from './components/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
 import { ReadingListProvider } from './context/ReadingListContext';
 import AdminBookingsPage from './pages/AdminBookingsPage';
+import AdminBooksPage from './pages/AdminBooksPage';
 import AdminBorrowRequestsPage from './pages/AdminBorrowRequestsPage';
+import AdminDashboardPage from './pages/AdminDashboardPage';
+import AdminGenresPage from './pages/AdminGenresPage';
 import BookDetail from './pages/BookDetail';
 import DashboardPage from './pages/DashboardPage';
 import HomePage from './pages/HomePage';
@@ -65,6 +68,14 @@ export default function App() {
               }
             />
             <Route
+              path="/admin"
+              element={
+                <ProtectedRoute role="LIBRARIAN">
+                  <AdminDashboardPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
               path="/admin/borrow-requests"
               element={
                 <ProtectedRoute role="LIBRARIAN">
@@ -77,6 +88,22 @@ export default function App() {
               element={
                 <ProtectedRoute role="LIBRARIAN">
                   <AdminBookingsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/books"
+              element={
+                <ProtectedRoute role="LIBRARIAN">
+                  <AdminBooksPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/genres"
+              element={
+                <ProtectedRoute role="LIBRARIAN">
+                  <AdminGenresPage />
                 </ProtectedRoute>
               }
             />

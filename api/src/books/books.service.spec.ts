@@ -209,16 +209,25 @@ describe('create', () => {
       );
     });
 
-    it('does not allow availableCopies to become negative', async () => {
+    it('rejects lowering totalCopies below the copies that are borrowed', async () => {
+      // existingBook: 5 copies in total, 3 on the shelf, so 2 are borrowed.
+      prisma.book.findUnique.mockResolvedValue(existingBook);
+
+      await expect(service.update(1, { totalCopies: 1 })).rejects.toThrow(ConflictException);
+
+      expect(prisma.book.update).not.toHaveBeenCalled();
+    });
+
+    it('allows lowering totalCopies down to exactly the borrowed copies', async () => {
       prisma.book.findUnique.mockResolvedValue(existingBook);
       prisma.book.update.mockResolvedValue({});
 
-      await service.update(1, { totalCopies: 1 });
+      await service.update(1, { totalCopies: 2 });
 
       expect(prisma.book.update).toHaveBeenCalledWith(
         expect.objectContaining({
           data: {
-            totalCopies: 1,
+            totalCopies: 2,
             availableCopies: 0,
           },
         }),

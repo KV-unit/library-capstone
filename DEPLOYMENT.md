@@ -3,6 +3,7 @@
 This project uses Vercel for the React client, Render for the NestJS API,
 and Supabase PostgreSQL for the database.
 
+
 ## Live Services
 
 | Service | URL |
@@ -12,9 +13,12 @@ and Supabase PostgreSQL for the database.
 | API health | https://library-api-bey4.onrender.com/health |
 | Swagger documentation | https://library-api-bey4.onrender.com/docs |
 
-The client has responded successfully to an HTTP request. The API health
-endpoint timed out during the latest verification and should be checked
-before relying on the live service.
+The client deployment has responded successfully. The API health
+endpoint was verified on 6 December 2026 and returned HTTP 200.
+
+The live Swagger endpoint currently returns HTTP 404, although
+Swagger is configured in the API source code. Verify the endpoint
+again after deploying the updated API.
 
 ## 1. Database Configuration
 

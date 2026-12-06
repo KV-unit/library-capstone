@@ -1,4 +1,5 @@
 # Library Management System
+[![CI](https://github.com/KV-unit/library-capstone/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/KV-unit/library-capstone/actions/workflows/ci.yml)
 
 A full-stack **Library Management System** built with **NestJS, React, Prisma, and PostgreSQL**. The application provides a centralized digital platform for managing library resources, user accounts, book borrowing, returns, overdue fines, and study-space reservations.
 
@@ -9,10 +10,12 @@ A full-stack **Library Management System** built with **NestJS, React, Prisma, a
 - **API health check:** https://library-api-bey4.onrender.com/health
 - **API documentation:** https://library-api-bey4.onrender.com/docs
 
-The client deployment responds successfully. The API health endpoint
-should be checked before relying on the live service.
+The client deployment is available. The API health endpoint was
+verified successfully on 6 December 2026 and returned HTTP 200.
 
-The system implements role-based access control with two primary user roles:
+The live Swagger endpoint currently returns HTTP 404. The Swagger
+configuration is implemented in the API and will be verified again
+after the updated API is deployed.
 
 - **Patron:** Browse the book catalogue, submit borrowing requests, track borrowing activity, review books, and reserve library spaces.
 - **Librarian:** Manage books and genres, process borrowing requests and returns, monitor reservations, and oversee library operations.
