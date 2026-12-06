@@ -26,6 +26,7 @@ Configure the API environment variables in Render:
 - `JWT_SECRET`: A strong, unique secret.
 - `CORS_ORIGINS`: The exact deployed client URL.
 - `PORT`: Supplied by the hosting platform where applicable.
+- `NODE_VERSION`: `24` (the same version CI uses).
 
 Never commit database credentials or authentication secrets.
 
